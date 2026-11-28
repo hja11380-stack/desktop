@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
   :root{
-    --bg:#f4f6f1; --green:#14532d; --green2:#166534; --leaf:#dcfce7; --leafText:#166534;
-    --orange:#f59e0b; --line:#e3e7de; --gray:#6b7280; --red:#dc2626; --redBg:#fee2e2;
+    --bg:#f3f6fb; --green:#1e3a8a; --green2:#2563eb; --leaf:#dbeafe; --leafText:#1d4ed8;
+    --orange:#f59e0b; --line:#e2e8f0; --gray:#6b7280; --red:#dc2626; --redBg:#fee2e2;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:var(--bg)}
@@ -31,7 +31,7 @@
   .tabs{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;gap:6px;padding:12px 14px 10px}
   .tab{flex:1;background:#fff;border:1px solid var(--line);color:#374151;font-size:14px;font-weight:600;
        padding:10px 4px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:5px}
-  .tab .cnt{font-size:12px;font-weight:700;background:#eef1ea;color:#4b5563;border-radius:999px;padding:1px 7px;min-width:22px}
+  .tab .cnt{font-size:12px;font-weight:700;background:#eef2f8;color:#4b5563;border-radius:999px;padding:1px 7px;min-width:22px}
   .tab.on{background:var(--green);border-color:var(--green);color:#fff}
   .tab.on .cnt{background:rgba(255,255,255,.22);color:#fff}
 
@@ -49,15 +49,15 @@
   .btns{display:flex;gap:8px;margin-top:13px}
   .btn{flex:1;padding:10px;border-radius:11px;font-size:14px;font-weight:700}
   .btn.keep{background:var(--green2);color:#fff}
-  .btn.drop{background:#eceee9;color:#4b5563}
+  .btn.drop{background:#eef1f6;color:#4b5563}
   .btn.drop.armed{background:var(--redBg);color:var(--red)}
   .btn.save{background:var(--green2);color:#fff;flex:0 0 auto;padding:10px 14px}
 
   /* 보관함 */
   .find{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:15px;margin-bottom:12px}
-  .find:focus,.memo:focus,.add input:focus{outline:2px solid #86efac;border-color:#86efac}
+  .find:focus,.memo:focus,.add input:focus{outline:2px solid #93c5fd;border-color:#93c5fd}
   .memo-row{display:flex;gap:8px;margin-top:12px}
-  .memo{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;font-size:14px;background:#fafbf8}
+  .memo{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;font-size:14px;background:#f8fafc}
 
   /* 키워드 */
   .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
@@ -75,7 +75,7 @@
   .dirty{font-size:12.5px;color:#b45309;text-align:center;margin-top:8px;display:none}
 
   /* 빈 상자 */
-  .empty{border:2px dashed #c7cfc0;border-radius:16px;padding:34px 16px;text-align:center;color:var(--gray);font-size:14.5px}
+  .empty{border:2px dashed #c3cfe2;border-radius:16px;padding:34px 16px;text-align:center;color:var(--gray);font-size:14.5px}
   .empty b{display:block;font-size:26px;margin-bottom:6px}
 
   /* 알림 */
@@ -94,7 +94,7 @@
   @keyframes spin{to{transform:rotate(360deg)}}
 
   /* 🔒 PIN 상자 */
-  .pin-wrap{position:fixed;inset:0;background:rgba(20,83,45,.35);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
+  .pin-wrap{position:fixed;inset:0;background:rgba(30,58,138,.35);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
   .pin-wrap.show{display:flex}
   .pin-box{background:#fff;border-radius:20px;padding:26px 22px;width:100%;max-width:320px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.18)}
   .pin-title{font-size:19px;font-weight:800;color:var(--green)}
@@ -102,7 +102,7 @@
   .pin-msg.err{color:var(--red)}
   .pin-input{width:100%;margin-top:16px;padding:13px;font-size:26px;letter-spacing:14px;text-align:center;
              border:1px solid var(--line);border-radius:12px;font-family:inherit}
-  .pin-input:focus{outline:2px solid #86efac;border-color:#86efac}
+  .pin-input:focus{outline:2px solid #93c5fd;border-color:#93c5fd}
   .pin-ok{width:100%;margin-top:12px;background:var(--green);color:#fff;font-size:16px;font-weight:700;padding:13px;border-radius:12px}
 
   .mock{font-size:11.5px;color:var(--gray);text-align:center;margin:14px 0 0}
@@ -143,14 +143,61 @@
     #panel-kw .box{margin-bottom:0}
     #panel-kw .save-all,#panel-kw .dirty{grid-column:1/-1;max-width:320px;justify-self:center;width:100%}
     .head h1{font-size:24px}
-    .card:hover{box-shadow:0 4px 14px rgba(20,83,45,.08)}
+    .card:hover{box-shadow:0 4px 14px rgba(30,58,138,.08)}
   }
+
+  /* ===== 세련된 마무리 ===== */
+  body{letter-spacing:-.15px}
+  .head{background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 60%,#3b82f6 100%);position:relative;overflow:hidden;
+        box-shadow:0 10px 30px -12px rgba(30,58,138,.55)}
+  .head::after{content:'';position:absolute;right:-60px;top:-80px;width:240px;height:240px;border-radius:50%;
+        background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,0) 70%);pointer-events:none}
+  .head-in{position:relative;z-index:1}
+  .head h1{font-weight:800;letter-spacing:-.5px}
+  .head .sub{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.14);opacity:1;font-size:12px}
+  .search-btn{background:linear-gradient(180deg,#fbbf24,#f59e0b);box-shadow:0 6px 16px -6px rgba(245,158,11,.7);transition:transform .15s,box-shadow .15s}
+  .search-btn:hover{transform:translateY(-1px);box-shadow:0 10px 20px -8px rgba(245,158,11,.8)}
+  .search-btn:active{transform:translateY(1px);box-shadow:0 3px 8px -4px rgba(245,158,11,.7)}
+
+  .tabs{background:rgba(243,246,251,.82);backdrop-filter:saturate(180%) blur(10px);-webkit-backdrop-filter:saturate(180%) blur(10px)}
+  .tab{transition:all .18s;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .tab:hover{border-color:#bfdbfe;color:#1d4ed8}
+  .tab.on{background:linear-gradient(135deg,#1e3a8a,#2563eb);border-color:transparent;box-shadow:0 6px 14px -6px rgba(37,99,235,.6)}
+
+  .card,.box{border-color:#e6ecf5;box-shadow:0 1px 2px rgba(15,23,42,.04),0 4px 14px -6px rgba(15,23,42,.08);
+             transition:transform .18s,box-shadow .18s,border-color .18s;animation:rise .35s ease both}
+  .card{position:relative;overflow:hidden}
+  .card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#2563eb,#60a5fa);opacity:.85}
+  .card:hover{transform:translateY(-2px);border-color:#bfdbfe;box-shadow:0 12px 28px -12px rgba(37,99,235,.35)}
+  .card h3 a{transition:color .15s}
+  .card h3 a:hover{color:#1d4ed8;text-decoration:none}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .tag{border:1px solid #bfdbfe}
+  .btn{transition:transform .12s,filter .15s,background .15s}
+  .btn:hover{filter:brightness(1.06)}
+  .btn:active{transform:scale(.97)}
+  .btn.keep,.btn.save,.add button{background:linear-gradient(135deg,#1d4ed8,#3b82f6)}
+  .btn.drop:hover{background:#e2e8f0}
+  .save-all{background:linear-gradient(135deg,#1e3a8a,#2563eb);box-shadow:0 8px 18px -8px rgba(37,99,235,.6)}
+  .pill{border:1px solid #bfdbfe;transition:transform .12s}
+  .pill.red{border-color:#fecaca}
+  .pill:hover{transform:translateY(-1px)}
+  .find,.memo,.add input,.pin-input{transition:border-color .15s,box-shadow .15s}
+  .find:focus,.memo:focus,.add input:focus,.pin-input:focus{outline:none;border-color:#60a5fa;box-shadow:0 0 0 4px rgba(59,130,246,.15)}
+  .empty{background:rgba(255,255,255,.6);border-color:#c3cfe2}
+  .pin-wrap{background:rgba(15,23,42,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .pin-box{animation:rise .25s ease both}
+  .pin-ok{background:linear-gradient(135deg,#1e3a8a,#2563eb)}
+  .busy{backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+  .toast{backdrop-filter:blur(8px);box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="head"><div class="head-in"><div>
-    <h1>🌿 제주 AI교육 아침소식</h1>
+    <h1>💡 제주 AI교육 아침소식</h1>
     <div class="sub" id="lastSearch">마지막 검색: 아직 없음</div></div>
     <button class="search-btn" id="searchBtn" onclick="doSearch()">🔍 지금 검색</button>
   </div></header>
